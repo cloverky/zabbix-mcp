@@ -135,7 +135,7 @@ def auth_log(minutes: int = 60, grep: str = "failed|invalid|accepted|sudo", limi
 @mcp.tool()
 def deploy_history(repo: str = "teamplay-agent", n: int = 8) -> dict:
     """배포 기록: 서버에 받은 최근 git 커밋과, 그 앱 컨테이너가 마지막으로 다시 뜬 시각.
-    repo: 'teamplay-agent' 또는 'agora-agent'. 장애가 배포 직후 시작됐는지 볼 때 꼭 같이 봐요."""
+    repo: 'teamplay-agent', 'agora-agent', 'demo-app'. 장애가 배포 직후 시작됐는지 볼 때 꼭 같이 봐요."""
     d = REPOS / repo
     if not d.exists():
         return {"오류": f"repo 는 {[p.name for p in REPOS.iterdir()]} 중 하나예요"}

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "additionalDirectories": ["/home/ubuntu/demo-app"],
+    "allow": [
+      "mcp__zabbix", "mcp__server-logs",
+      "Read(//home/ubuntu/demo-app/**)", "Edit(//home/ubuntu/demo-app/**)", "Edit(./runs/**)",
+      "Bash(git -C /home/ubuntu/demo-app *)", "Bash(python3 /home/ubuntu/demo-app/test_app.py)",
+      "Bash(sleep *)", "Bash(TZ=Asia/Seoul date *)"
+    ],
+    "ask": ["Bash(bash /home/ubuntu/zabbix-mcp/demo/deploy.sh *)"],
+    "deny": [
+      "Bash(docker *)", "Bash(sudo *)", "Bash(rm *)", "Bash(curl *)",
+      "Bash(git -C /home/ubuntu/demo-app push*)", "Bash(git -C /home/ubuntu/demo-app reset*)",
+      "Read(~/**/.env)", "Read(~/.ssh/**)", "Read(~/.claude.json)", "Read(~/.claude/**)",
+      "WebFetch", "WebSearch"
+    ]
+  }
+}

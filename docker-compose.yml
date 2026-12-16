@@ -53,6 +53,7 @@ services:
       - /var/lib/docker/containers:/host/containers:ro
       - /home/ubuntu/teamplay-agent:/host/repos/teamplay-agent:ro
       - /home/ubuntu/agora-agent:/host/repos/agora-agent:ro
+      - /home/ubuntu/demo-app:/host/repos/demo-app:ro
 
 volumes:
   zbx-db:
