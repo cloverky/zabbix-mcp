@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["mcp__zabbix", "mcp__server-logs"],
+    "deny": ["Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch",
+             "Read(~/**/.env)", "Read(~/.ssh/**)", "Read(~/.claude.json)", "Read(~/.claude/**)"]
+  }
+}
