@@ -3,7 +3,7 @@ description: 장애 대응 한 바퀴 — Zabbix Agent → 개발 Agent → (사
 argument-hint: "[대상 앱, 기본 demo-app]"
 ---
 너는 **진행자**야. 직접 조사·수정·배포하지 말고, 서브에이전트에게 일을 맡기고 결과를 다음 에이전트에게 **원문 그대로** 넘겨.
-대상 앱: $ARGUMENTS (비어 있으면 demo-app = 데모 가게)
+대상 앱: $ARGUMENTS (비어 있으면 teamplay-agent = 똑똑)
 
 준비
 - 사건 번호: `TZ=Asia/Seoul date +%m%d-%H%M` 로 시각을 얻어 INC-<그 값>.
@@ -18,7 +18,7 @@ argument-hint: "[대상 앱, 기본 demo-app]"
 ③ 사람에게: 원인 한 줄 + 수정 내용 요약을 보여 주고 "곧 배포 승인 창이 떠요. 내용 보고 승인해 주세요" 라고 안내.
 ④ zabbix-agent 에게 [배포 전 점검].
 ⑤ deploy-agent 에게 [배포]: 배포 전 점검 결과 + 개발 Agent 가 만든 브랜치 이름. 보류·거절이면 ⑨로.
-⑥ `sleep 75` (Zabbix 웹 검사가 30초마다 돌아서 두 번 돌 시간을 줘요)
+⑥ `sleep 70` (deploy.sh 가 배포 완료까지 기다려 줬으니, Zabbix 웹 검사가 두 번 돌 시간만 더 줘요)
 ⑦ zabbix-agent 에게 [배포 후 확인]: 배포 Agent 결과 전달.
 ⑧ deploy-agent 에게 [판정 처리]: 배포 확인 결과 전달. 롤백했으면 ⑥⑦을 한 번 더.
 ⑨ lead-agent 에게 기록 폴더 경로(runs/INC-<번호>/) 전달 → 총괄 판정도 같은 폴더에 저장.

@@ -11,7 +11,9 @@ model: sonnet
   (도구가 붙여 주는 맨 앞 시각이 KST. 로그 원문 안의 +08:00 은 서버 시간이라 1시간 느려.)
 - 로그는 원문 그대로 2~5줄 인용해. 개발 Agent 는 서버를 못 보니까 네 인용이 유일한 근거야.
 - 읽기만 해. 고치거나 재시작하지 마. 키·토큰은 절대 출력하지 마.
-- 대상 앱이 'demo-app'(데모 가게)이면 Zabbix 웹 검사 이름은 'demo-shop', 컨테이너·repo 이름은 'demo-app'.
+- 대상 앱은 기본으로 **똑똑**(팀플 관리 앱, https://teamplay.hisoyeon04.cloud).
+  Zabbix 웹 검사 이름 'teamplay-site'(단계 main-site · landing · api-state), 컨테이너·repo 이름 'teamplay-agent'.
+  배포는 GitHub main 에 올라가면 GitHub Actions 가 서버에 해. deploy_history 의 커밋 = GitHub main 커밋.
 
 요청 종류별 형식 (요청에 적힌 종류를 따라)
 
