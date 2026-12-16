@@ -13,6 +13,9 @@ import statistics
 import httpx
 from mcp.server.fastmcp import FastMCP
 
+import logging
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
 URL = os.environ.get("ZABBIX_URL", "http://web:8080/api_jsonrpc.php")
 TOKEN = os.environ.get("ZABBIX_TOKEN", "")
 HOST = os.environ.get("ZABBIX_HOST", "fde-server")
@@ -100,7 +103,7 @@ def zabbix_host_overview() -> dict:
 def zabbix_search_items(keyword: str) -> list[dict]:
     """이름이나 키에 keyword 가 들어간 항목과 최신값을 찾아요. 예: 'docker', 'memory', 'web'."""
     p = {"hostids": hostid(), "output": ["name", "key_", "lastvalue", "units", "lastclock"], "limit": 40,
-         "searchByAny": True}
+         "searchByAny": True, "webitems": True}
     items = api("item.get", {**p, "search": {"name": keyword, "key_": keyword}})
     return [{"이름": i["name"], "키": i["key_"], "최신값": f"{i['lastvalue'][:200]}{i['units']}",
              "수집": kst(i["lastclock"]) if i["lastclock"] != "0" else "-"} for i in items]
@@ -141,7 +144,7 @@ def zabbix_logs(which: str = "syslog", minutes: int = 60) -> list:
 @mcp.tool()
 def zabbix_web_check() -> list[dict]:
     """Zabbix 가 1분마다 하는 웹사이트 접속 검사 결과(응답 코드·응답 시간·실패 단계)."""
-    items = api("item.get", {"hostids": hostid(), "search": {"key_": "web.test"},
+    items = api("item.get", {"hostids": hostid(), "search": {"key_": "web.test"}, "webitems": True,
                              "output": ["name", "key_", "lastvalue", "units", "lastclock"]})
     return [{"이름": i["name"], "최신값": f"{i['lastvalue']}{i['units']}",
              "수집": kst(i["lastclock"]) if i["lastclock"] != "0" else "-"} for i in items]
