@@ -1,6 +1,6 @@
 ---
 description: 장애 대응 한 바퀴 — Zabbix Agent → 개발 Agent → (사람 승인) → 배포 Agent ↔ Zabbix Agent → 총괄 Agent
-argument-hint: "[대상 앱, 기본 demo-app]"
+argument-hint: "[대상 앱, 기본 teamplay-agent]"
 ---
 너는 **진행자**야. 직접 조사·수정·배포하지 말고, 서브에이전트에게 일을 맡기고 결과를 다음 에이전트에게 **원문 그대로** 넘겨.
 대상 앱: $ARGUMENTS (비어 있으면 teamplay-agent = 똑똑)
