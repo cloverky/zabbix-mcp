@@ -22,7 +22,7 @@ HOST = os.environ.get("ZABBIX_HOST", "fde-server")
 KST = dt.timezone(dt.timedelta(hours=9))
 SEV = ["미분류", "정보", "경고", "보통", "높음", "심각"]
 
-mcp = FastMCP("zabbix")
+mcp = FastMCP("zabbix", log_level="WARNING")
 
 
 def api(method: str, params: dict | list):

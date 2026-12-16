@@ -78,7 +78,16 @@ async def run(prompt: str, question: str) -> str:
 
 
 def main() -> None:
-    a = sys.argv[1:]
+    try:
+        _main(sys.argv[1:])
+    except Exception as e:  # AI 서버가 꺼졌을 때 긴 에러 대신 한 줄로
+        msg = str(e)
+        if "404" in msg or "Connection" in msg or "timed out" in msg.lower():
+            sys.exit("AI 서버(Runpod Qwen)에 연결이 안 돼요. 포드가 켜져 있는지, .env 의 LLM_BASE_URL 이 맞는지 확인해 주세요.")
+        raise
+
+
+def _main(a: list[str]) -> None:
     if a[:1] == ["--incident"]:
         print(asyncio.run(run(INCIDENT, "장애 보고서를 써 줘.")))
     elif a[:1] == ["--deploy-check"]:

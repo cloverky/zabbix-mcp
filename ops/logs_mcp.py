@@ -29,7 +29,7 @@ TAIL_BYTES = 3 * 2**20
 
 MASK = re.compile(r"(?i)((?:api[_-]?key|token|secret|passw(?:or)?d|authorization)[\"']?\s*[=:]\s*[\"']?(?:bearer\s+)?|bearer\s+)[^\s\"',]+")
 
-mcp = FastMCP("logs")
+mcp = FastMCP("logs", log_level="WARNING")
 
 
 def mask(s: str) -> str:
