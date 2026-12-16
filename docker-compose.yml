@@ -1,0 +1,58 @@
+# Zabbix 7.0 LTS (DB + 서버 + 웹) + ops 컨테이너(MCP 서버 2개 + 서버 내 Agent)
+# 웹 화면과 10051 포트는 127.0.0.1 에만 열어요. 밖에서는 SSH 터널로만 봐요.
+name: zabbix
+
+x-db: &db
+  DB_SERVER_HOST: postgres
+  POSTGRES_USER: zabbix
+  POSTGRES_DB: zabbix
+  POSTGRES_PASSWORD: ${DB_PASSWORD:?.env 에 DB_PASSWORD 가 필요해요}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_DB: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    command: postgres -c shared_buffers=64MB -c max_connections=50
+    volumes: [zbx-db:/var/lib/postgresql/data]
+
+  server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on: [postgres]
+    environment:
+      <<: *db
+      ZBX_CACHESIZE: 32M
+      ZBX_STARTPOLLERS: "3"
+    ports: ["127.0.0.1:10051:10051"]          # 서버에 깐 zabbix-agent2 가 여기로 보내요(active)
+    extra_hosts: ["host.docker.internal:host-gateway"]   # 컨테이너 → 서버 본체의 에이전트(10050)
+
+  web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on: [server]
+    environment:
+      <<: *db
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Asia/Seoul
+    ports: ["127.0.0.1:8081:8080"]
+
+  ops:
+    build: ./ops
+    restart: unless-stopped
+    depends_on: [web]
+    env_file: [.env]                          # ZABBIX_TOKEN, LLM_* (키는 여기에만)
+    environment:
+      ZABBIX_URL: http://web:8080/api_jsonrpc.php
+      ZABBIX_HOST: fde-server
+    volumes:                                  # 전부 읽기 전용
+      - /var/log:/host/log:ro
+      - /var/lib/docker/containers:/host/containers:ro
+      - /home/ubuntu/teamplay-agent:/host/repos/teamplay-agent:ro
+      - /home/ubuntu/agora-agent:/host/repos/agora-agent:ro
+
+volumes:
+  zbx-db:

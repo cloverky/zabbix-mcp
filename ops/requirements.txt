@@ -1,0 +1,5 @@
+mcp>=1.2
+httpx
+langchain>=1.0
+langchain-openai
+langchain-mcp-adapters
